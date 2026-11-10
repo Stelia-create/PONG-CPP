@@ -1,0 +1,11 @@
+# Fichiers de compilation
+cmake-build-*/
+build/
+
+# Configuration locale de CLion
+.idea/
+
+# Fichiers compilés
+*.exe
+*.o
+*.obj
