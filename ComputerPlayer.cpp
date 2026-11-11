@@ -18,10 +18,18 @@ float deplacerRaquette(float balleY, float raquetteY, float vitesse) {
 
     int direction = choisirDirection(balleY, raquetteY);
     raquetteY += direction * vitesse;
-    if (raquetteY < 40) {
-        raquetteY = 40;
-    } else if (raquetteY > 560) {
-        raquetteY = 560;
+    // Si la raquette a dépassé la balle en montant
+    if (direction == -1 && raquetteY < balleY) {
+        raquetteY = balleY;
+    }
+    // Si la raquette a dépassé la balle en descendant
+    else if (direction == 1 && raquetteY > balleY) {
+        raquetteY = balleY;
+    }
+    if (raquetteY < 80) {
+        raquetteY = 80;
+    } else if (raquetteY > 620) {
+        raquetteY = 620;
     }
     return raquetteY;
 }
