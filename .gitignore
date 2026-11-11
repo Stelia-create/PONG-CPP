@@ -9,3 +9,4 @@ build/
 *.exe
 *.o
 *.obj
+.vscode/c_cpp_properties.json
