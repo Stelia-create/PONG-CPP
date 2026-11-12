@@ -1,16 +1,19 @@
-
+#ifndef PONG_PARAMETERS_HPP
+#define PONG_PARAMETERS_HPP
 //NE PAS CHANGER
 
 //dimensions du terrain 
 
-int W=1000; // largeur du terain
-int L=700; // hauteur
+const int W=1000; // largeur du terain
+const int L=700; // hauteur
 
 //dimensions des raquettes
 
-int w=25;//largeur
-int l=160;//hauteur
+const int w=25;//largeur
+const int l=160;//hauteur
 
 //dimension de la blle
 
-int rayon=20;
+const int rayon=20;
+
+#endif
