@@ -2,6 +2,7 @@
 // Created by stell on 10/11/2026.
 //
 #include "ComputerPlayer.hpp"
+#include "include/parameters.hpp"
 
 //fonction qui décide si la raquette doit monter, descendre ou rester immobile
 int choisirDirection(float balleY, float raquetteY) {
@@ -15,6 +16,8 @@ int choisirDirection(float balleY, float raquetteY) {
 }
 
 float deplacerRaquette(float balleY, float raquetteY, float vitesse) {
+    const float limiteHaute = l / 2.0f;
+    const float limiteBasse = L - limiteHaute;
 
     int direction = choisirDirection(balleY, raquetteY);
     raquetteY += direction * vitesse;
@@ -26,10 +29,10 @@ float deplacerRaquette(float balleY, float raquetteY, float vitesse) {
     else if (direction == 1 && raquetteY > balleY) {
         raquetteY = balleY;
     }
-    if (raquetteY < 80) {
-        raquetteY = 80;
-    } else if (raquetteY > 620) {
-        raquetteY = 620;
+    if (raquetteY < limiteHaute) {
+        raquetteY = limiteHaute;
+    } else if (raquetteY > limiteBasse) {
+        raquetteY = limiteBasse;
     }
     return raquetteY;
 }

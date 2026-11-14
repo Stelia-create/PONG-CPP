@@ -1,3 +1,23 @@
+/*
+Programme de test autonome du module IA
+
+Ce programme vérifie :
+- le choix de la direction et la tolérance
+- le déplacement de la raquette et les limites du terrain
+- l'absence d'oscillation autour de la balle
+- le calcul du déplacement réellement effectué
+
+Les déplacements et rebonds de la balle sont simulés uniquement pour tester l'IA indépendamment du travail des autres membres
+
+Dans le PONG final :
+- le module de Clément gérera la physique de la balle
+- la boucle de Nada appellera les fonctions de notre IA
+- le module de Léa affichera les positions obtenues
+
+Ce main de test ne doit pas être compilé avec le main du jeu
+dans le même exécutable
+*/
+
 #include <iostream>
 #include "ComputerPlayer.hpp"
 
@@ -70,12 +90,18 @@ int main() {
 
     for (int i = 1; i <= 6; i++) {
 
-        raquetteTestY = deplacerRaquette(
-            balleTestY, raquetteTestY, vitesseTest
-        );
+        // Conserver la position avant le déplacement
+        const float anciennePosition = raquetteTestY;
 
-        std::cout << "Test oscillation " << i
-                  << " | Raquette : " << raquetteTestY << '\n';
+        // Calculer et enregistrer la nouvelle position
+        raquetteTestY = deplacerRaquette(balleTestY, raquetteTestY, vitesseTest);
+
+        // Mesurer le déplacement réellement effectué.
+        const float deplacementY = raquetteTestY - anciennePosition;
+
+        std::cout << "Test mouvement " << i
+                  << " | Position : " << raquetteTestY
+                  << " | Deplacement : " << deplacementY << '\n';
     }
     //cas lim
     std::cout << "Test limite haute : "
