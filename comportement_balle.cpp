@@ -38,9 +38,11 @@ vector<int> param_vit(){
 
 vector<int> couple_de_vitesse = param_vit();
 vector<int> coordonnees_balle = position_B();
+float direction_IA = nouvellePosition - anciennePosition;
+float direction_joueur = nouvellePositionJ - anciennePositionJ;
 
 //gére les mouvements de la balles tant qu'elle est en jeu
-void mise_en_mouvement(vector<int>& coord_balle, vector<int>& cpl_vit,vector<int>& coord_raq_D,vector<int>& coord_raq_G){
+void mise_en_mouvement(vector<int>& coord_balle, vector<int>& cpl_vit,vector<int>& coord_raq_D,vector<int>& coord_raq_G, float& direction_IA, float& direction_joueur){
     //la boucle while s'exécute tant que la balle n'est pas passé derrière l'une des raquettes
     while(coord_balle[0]+(rayon+1) < W-sqrt(cpl_vit[0]*cpl_vit[0]) && coord_balle[0]-(rayon+1) > sqrt(cpl_vit[0]*cpl_vit[0])){
         //On met à jour les coordonnées du centre de la balle
@@ -66,10 +68,28 @@ void mise_en_mouvement(vector<int>& coord_balle, vector<int>& cpl_vit,vector<int
         //On gère l'interaction avec la raquette droite
         if((droite_balle >= coord_raq_D[0]-w/2-(1/2)*abs(cpl_vit[0]) && droite_balle <= coord_raq_D[0]-w/2+0.5*abs(cpl_vit[0]))&&(coord_balle[1] >= coord_raq_D[1]-l/2 && coord_balle[1] <= coord_raq_D[1]+l/2)){
             cpl_vit[0] = -cpl_vit[0];
+            if(direction_IA > 0 && cpl_vit[1] >=0 ){
+                cpl_vit[1] += 1;
+            }else(direction_IA > 0 && cpl_vit[1] < 0){
+                cpl_vit[1] += 1;
+            }else(direction_IA < 0 && cpl_vit[1] < 0){
+                cpl_vit[1] -= 1;
+            }else(direction_IA < 0 && cpl_vit[1] < 0){
+                cpl_vit[1] -= 1;
+            }
         }
         //On gère l'interaction avec la raquette gauche
         if((gauche_balle >= coord_raq_G[0]+w/2-(1/2)*abs(cpl_vit[0]) && gauche_balle <= coord_raq_G[0]+w/2+0.5*abs(cpl_vit[0]))&&(coord_balle[1] >= coord_raq_G[1]-l/2 && coord_balle[1] <= coord_raq_G[1]+l/2)){
             cpl_vit[0] = -cpl_vit[0];
+            if(direction_joueur > 0 && cpl_vit[1] >=0 ){
+                cpl_vit[1] += 1;
+            }else(direction_joueur > 0 && cpl_vit[1] < 0){
+                cpl_vit[1] += 1;
+            }else(direction_joueur < 0 && cpl_vit[1] < 0){
+                cpl_vit[1] -= 1;
+            }else(direction_joueur < 0 && cpl_vit[1] < 0){
+                cpl_vit[1] -= 1;
+            }
         }
 
         //On met en pause la boucle pour que la vitesse de la balle reste constante peu importe le mouvement
