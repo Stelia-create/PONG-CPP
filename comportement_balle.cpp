@@ -86,9 +86,9 @@ void mise_en_mouvement(
 
         // Modification de la trajectoire selon le mouvement réel de la raquette du joueur humain
         if (direction_joueur > 0) {
-            cpl_vit[1] += 1;
+            cpl_vit[1] += 5;
         } else if (direction_joueur < 0) {
-            cpl_vit[1] -= 1;
+            cpl_vit[1] -= 5;
         }
     } else if (droite_balle >= gauche_raq_D &&
                gauche_balle <= droite_raq_D &&
@@ -125,9 +125,9 @@ void mise_en_mouvement(
 
         // Modification de la trajectoire selon le mouvement réel de la raquette de l'ordinateur
         if (direction_IA > 0) {
-            cpl_vit[1] += 1;
+            cpl_vit[1] += 5;
         } else if (direction_IA < 0) {
-            cpl_vit[1] -= 1;
+            cpl_vit[1] -= 5;
         }
     } else if (droite_balle >= gauche_raq_G &&
                gauche_balle <= droite_raq_G &&
