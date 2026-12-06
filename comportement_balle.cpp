@@ -15,8 +15,8 @@ vector<int> position_B() {
 
 // Initialisation de la vitesse et de la direction aléatoire de la balle
 vector<int> param_vit() {
-    vector<int> val_possible_v_x = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5};
-    vector<int> val_possible_v_y = {-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5};
+    vector<int> val_possible_v_x = {-25, -20, -15, -10, -5, 5, 10, 15, 20, 25};
+    vector<int> val_possible_v_y = {-25, -20, -15, -10, -5, 0, 5, 10, 15, 20, 25};
 
     // Initialiser le générateur de nombres aléatoires
     random_device rd;
