@@ -1,7 +1,7 @@
 #include "JoueurHumain.h"
 #include "parameters.hpp"
 
-const int vitesseJoueur = 10;
+int vitesseJoueur = 10;
 
 int deplacerRaquette(int touche, int y)
 {

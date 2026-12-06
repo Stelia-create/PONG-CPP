@@ -5,6 +5,8 @@
 
 using namespace std;
 
+const int bord = 15;
+
 // Initialisation des coordonnées du centre de la balle au milieu du terrain
 vector<int> position_B() {
     int BalleX = W / 2;
@@ -15,7 +17,7 @@ vector<int> position_B() {
 
 // Initialisation de la vitesse et de la direction aléatoire de la balle
 vector<int> param_vit() {
-    vector<int> val_possible_v_x = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5};
+    vector<int> val_possible_v_x = {-6, -5, -4, 4, 5, 6};
     vector<int> val_possible_v_y = {-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5};
 
     // Initialiser le générateur de nombres aléatoires
@@ -95,16 +97,19 @@ void mise_en_mouvement(
                bas_balle >= haut_raq_D &&
                haut_balle <= bas_raq_D) {
         // Rebond sur le bord supérieur ou inférieur de la raquette droite
-        if (coord_balle[1] < coord_raq_D[1]) {
+        if (coord_balle[1] < coord_raq_D[1] && haut_raq_D - rayon - 1 >= rayon + bord) {
             coord_balle[1] = static_cast<int>(floor(haut_raq_D - rayon)) - 1;
             if (cpl_vit[1] > 0) {
                 cpl_vit[1] = -cpl_vit[1];
             }
-        } else {
+        } else if (coord_balle[1] >= coord_raq_D[1] && bas_raq_D + rayon + 1 <= L - bord - rayon) {
             coord_balle[1] = static_cast<int>(ceil(bas_raq_D + rayon)) + 1;
             if (cpl_vit[1] < 0) {
                 cpl_vit[1] = -cpl_vit[1];
             }
+        } else {
+            coord_balle[0] = static_cast<int>(floor(gauche_raq_D - rayon));
+            cpl_vit[0] = -abs(cpl_vit[0]);
         }
     }
 
@@ -134,27 +139,30 @@ void mise_en_mouvement(
                bas_balle >= haut_raq_G &&
                haut_balle <= bas_raq_G) {
         // Rebond sur le bord supérieur ou inférieur de la raquette gauche
-        if (coord_balle[1] < coord_raq_G[1]) {
+        if (coord_balle[1] < coord_raq_G[1] && haut_raq_G - rayon - 1 >= rayon + bord) {
             coord_balle[1] = static_cast<int>(floor(haut_raq_G - rayon)) - 1;
             if (cpl_vit[1] > 0) {
                 cpl_vit[1] = -cpl_vit[1];
             }
-        } else {
+        } else if (coord_balle[1] >= coord_raq_G[1] && bas_raq_G + rayon + 1 <= L - bord - rayon) {
             coord_balle[1] = static_cast<int>(ceil(bas_raq_G + rayon)) + 1;
             if (cpl_vit[1] < 0) {
                 cpl_vit[1] = -cpl_vit[1];
             }
+        } else {
+            coord_balle[0] = static_cast<int>(ceil(droite_raq_G + rayon));
+            cpl_vit[0] = abs(cpl_vit[0]);
         }
     }
 
     // --- Rebonds sur les murs supérieur et inférieur ---
-    if (coord_balle[1] - rayon <= 0) {
-        coord_balle[1] = rayon;
+    if (coord_balle[1] - rayon <= bord) {
+        coord_balle[1] = rayon + bord;
         if (cpl_vit[1] < 0) {
             cpl_vit[1] = -cpl_vit[1];
         }
-    } else if (coord_balle[1] + rayon >= L) {
-        coord_balle[1] = L - rayon;
+    } else if (coord_balle[1] + rayon >= L - bord) {
+        coord_balle[1] = L - bord - rayon;
         if (cpl_vit[1] > 0) {
             cpl_vit[1] = -cpl_vit[1];
         }

@@ -10,7 +10,8 @@ add_executable(untitled1
         JoueurHumain.cpp
         Score.cpp
         screenLea.cpp
-        comportement_balle.cpp)
+        comportement_balle.cpp
+        clavier.cpp)
 # Accès aux fichiers d'en-tête
 target_include_directories(untitled1 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" ${OpenCV_INCLUDE_DIRS})
 # Lier OpenCV au programme

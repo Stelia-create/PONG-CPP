@@ -6,6 +6,8 @@
 #include "JoueurHumain.h"
 #include "ComputerPlayer.hpp"
 #include "Score.h"
+#include "Clavier.h"
+#include <cstdlib>
 
 // Fonctions définies dans screenLea.cpp
 void affichageDebutPartie();
@@ -34,8 +36,21 @@ void mise_en_mouvement(
     float direction_joueur
 );
 
+void accelerer(std::vector<int>& vitesse)
+{
+    vitesse[0] += vitesse[0] > 0 ? 1 : -1;
+    if (vitesse[1] != 0)
+    {
+        vitesse[1] += vitesse[1] > 0 ? 1 : -1;
+    }
+}
+
 int main()
 {
+#ifdef __linux__
+    setenv("QT_QPA_PLATFORM", "xcb", 0);
+#endif
+
     // Initialisation des scores
     int scoreH = 0;
     int scoreC = 0;
@@ -56,6 +71,9 @@ int main()
     // Vitesse de déplacement de l'ordinateur
     float vitesseIA = 4;
 
+    int images = 0;
+    int niveau = 0;
+
     // Affichage de l'écran de départ
     affichageDebutPartie();
 
@@ -64,7 +82,7 @@ int main()
     while (!partieTerminee(scoreH, scoreC))
     {
         // Lire les touches du clavier
-        int touche = cv::waitKey(15);
+        int touche = cv::waitKeyEx(15);
 
         // Quitter avec Echap
         if (touche == 27)
@@ -73,15 +91,39 @@ int main()
         }
 
         // Accepter les majuscules et les minuscules
-        if (touche == 'Z')
+        if (touche == 'Z' || touche == 65362 || touche == 2490368)
         {
             touche = 'z';
         }
-        else if (touche == 'S')
+        else if (touche == 'S' || touche == 65364 || touche == 2621440)
         {
             touche = 's';
         }
 
+        int mouvementJoueur = 0;
+
+        if (toucheEnfoncee("z") || toucheEnfoncee("Up"))
+        {
+            mouvementJoueur = 'z';
+        }
+        else if (toucheEnfoncee("s") || toucheEnfoncee("Down"))
+        {
+            mouvementJoueur = 's';
+        }
+        else if (touche == 'z' || touche == 's')
+        {
+            mouvementJoueur = touche;
+        }
+
+
+        images++;
+        if (images % 200 == 0)
+        {
+            niveau++;
+            vitesseIA++;
+            vitesseJoueur += 2;
+            accelerer(vitesseBalle);
+        }
 
         // Sauvegarder les anciennes positions des raquettes
         int ancienneYJoueur = raquetteDroite[1];
@@ -89,7 +131,7 @@ int main()
 
         // Déplacement de la raquette humaine
         raquetteDroite[1] = deplacerRaquette(
-            touche,
+            mouvementJoueur,
             raquetteDroite[1]
         );
 
@@ -120,6 +162,10 @@ int main()
 
             // Nouvelle vitesse aléatoire
             vitesseBalle = param_vit();
+            for (int i = 0; i < niveau; i++)
+            {
+                accelerer(vitesseBalle);
+            }
 
 
 
@@ -138,6 +184,10 @@ int main()
 
             // Nouvelle vitesse aléatoire
             vitesseBalle = param_vit();
+            for (int i = 0; i < niveau; i++)
+            {
+                accelerer(vitesseBalle);
+            }
 
             
 
@@ -158,10 +208,6 @@ int main()
             scoreC,
             scoreH
         );
-        // Attendre Espace après chaque point
-        if (point != 0 && !partieTerminee(scoreH, scoreC)) {
-            affichageDebutPartie();
-        }
     }
 
 
