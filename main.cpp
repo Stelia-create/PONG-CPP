@@ -54,7 +54,7 @@ int main()
     std::vector<int> vitesseBalle = param_vit();
 
     // Vitesse de déplacement de l'ordinateur
-    float vitesseIA = 4;
+    float vitesseIA = 6;
 
     // Affichage de l'écran de départ
     affichageDebutPartie();
