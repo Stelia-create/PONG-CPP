@@ -22,19 +22,42 @@ Le jeu est divisé en quatre modules :
 - CMake
 - Git et GitHub
 
-## Organisation GitHub
+## Aperçu
 
-- master : branche principale du projet
-- feature/ia : développement de l'intelligence artificielle
-- Les autres branches seront créées ultérieurement
+Écran d'accueil :
 
-Chaque membre travaille sur sa branche avant
-l'intégration dans master
+![Écran d'accueil](readme/accueil.png)
+
+Partie en cours :
+
+![Partie en cours](readme/partie.png)
 
 ## État du projet
 
-En cours de développement...
+Le jeu est terminé.
 
-Le module IA possède une première version fonctionnelle,
-testée dans un programme en console.
-Le jeu complet n'est pas encore assemblé.
+Ce qui a été fait :
+
+- IA : la raquette de l'ordinateur suit la balle
+  dans les limites du terrain
+- Physique : rebonds sur les murs et sur les raquettes,
+  trajectoire modifiée selon le mouvement de la raquette,
+  vitesse de départ aléatoire
+- Joueur humain : raquette déplacée avec Z et S
+  ou avec les flèches, mouvement fluide tant que la touche est tenue
+- Score : détection des points, retour au centre après un but,
+  fin de partie à 10 points
+- Interface : écran de départ, terrain, scores
+  et écran de fin (YOU WIN / YOU LOSE)
+- Difficulté progressive : toutes les 200 images environ,
+  la balle et les raquettes accélèrent
+
+Commandes :
+
+- Espace : lancer la partie
+- Z et S ou flèches haut et bas : déplacer la raquette
+- Echap : quitter
+
+Compilation : OpenCV 4 et CMake sont nécessaires.
+Le jeu a été compilé et lancé sous Windows avec MSVC
+et OpenCV 4.14.

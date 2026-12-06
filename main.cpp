@@ -1,53 +1,190 @@
 #include <iostream>
+#include <vector>
+#include <opencv2/highgui.hpp>
+
+#include "parameters.hpp"
+#include "JoueurHumain.hpp"
 #include "ComputerPlayer.hpp"
+#include "Score.hpp"
+#include "Clavier.hpp"
+#include "screenLea.hpp"
+#include "comportement_balle.hpp"
+#include <cstdlib>
+
+int main()
+{
+#ifdef __linux__
+    setenv("QT_QPA_PLATFORM", "xcb", 0);
+#endif
+
+    // Initialisation des scores
+    int scoreH = 0;
+    int scoreC = 0;
+
+    // Position initiale de la balle
+    std::vector<int> balle = {W / 2, L / 2};
+
+    // Position initiale de la raquette du joueur humain (droite)
+    std::vector<int> raquetteDroite = {W - w / 2, L / 2};
+
+    // Position initiale de la raquette de l'ordinateur (gauche)
+    std::vector<int> raquetteGauche = {w / 2, L / 2};
+
+
+    // Vitesse de la balle générée par le module de Clément
+    std::vector<int> vitesseBalle = param_vit();
+
+    // Vitesse de déplacement de l'ordinateur
+    float vitesseIA = 4;
+
+    int images = 0;
+    int niveau = 0;
+
+    // Affichage de l'écran de départ
+    affichageDebutPartie();
+
+
+    // Boucle principale : le jeu continue jusqu'à 10 points
+    while (!partieTerminee(scoreH, scoreC))
+    {
+        // Lire les touches du clavier
+        int touche = cv::waitKeyEx(15);
+
+        // Quitter avec Echap
+        if (touche == 27)
+        {
+            break;
+        }
+
+        // Accepter les majuscules et les minuscules
+        if (touche == 'Z' || touche == 65362 || touche == 2490368)
+        {
+            touche = 'z';
+        }
+        else if (touche == 'S' || touche == 65364 || touche == 2621440)
+        {
+            touche = 's';
+        }
+
+        int mouvementJoueur = 0;
+
+        if (toucheEnfoncee("z") || toucheEnfoncee("Up"))
+        {
+            mouvementJoueur = 'z';
+        }
+        else if (toucheEnfoncee("s") || toucheEnfoncee("Down"))
+        {
+            mouvementJoueur = 's';
+        }
+        else if (touche == 'z' || touche == 's')
+        {
+            mouvementJoueur = touche;
+        }
+
+
+        images++;
+        if (images % 200 == 0)
+        {
+            niveau++;
+            vitesseIA++;
+            vitesseJoueur += 2;
+            accelerer(vitesseBalle);
+        }
+
+        // Sauvegarder les anciennes positions des raquettes
+        int ancienneYJoueur = raquetteDroite[1];
+        int ancienneYIA = raquetteGauche[1];
+
+        // Déplacement de la raquette humaine
+        raquetteDroite[1] = deplacerRaquette(
+            mouvementJoueur,
+            raquetteDroite[1]
+        );
+
+        // Déplacement de la raquette de l'ordinateur
+        raquetteGauche[1] = deplacerRaquette(
+            balle[1],
+            raquetteGauche[1],
+            vitesseIA
+        );
+
+        // Calculer les déplacements réels des raquettes
+        float deplacementJoueur = raquetteDroite[1] - ancienneYJoueur;
+        float deplacementIA = raquetteGauche[1] - ancienneYIA;
+
+
+        // Mise à jour de la balle avec le module de Clément
+        mise_en_mouvement(balle,vitesseBalle,raquetteDroite,raquetteGauche,deplacementIA,deplacementJoueur);
+
+
+        // Détecter si la balle est sortie du terrain
+        int point = detecterPoint(balle);
+
+
+        // Point marqué par le joueur humain
+        if (point == 1)
+        {
+            scoreH++;
+
+            // Nouvelle vitesse aléatoire
+            vitesseBalle = param_vit();
+            for (int i = 0; i < niveau; i++)
+            {
+                accelerer(vitesseBalle);
+            }
 
 
 
+            // Réinitialiser les positions
+            reinitialiserPositions(
+                balle,
+                raquetteDroite,
+                raquetteGauche
+            );
+        }
 
-int main() {
-    std::cout << "Balle au-dessus : "
-              << choisirDirection(100, 300) << '\n';
+        // Point marqué par l'ordinateur
+        else if (point == 2)
+        {
+            scoreC++;
 
-    std::cout << "Balle alignee : "
-              << choisirDirection(300, 300) << '\n';
+            // Nouvelle vitesse aléatoire
+            vitesseBalle = param_vit();
+            for (int i = 0; i < niveau; i++)
+            {
+                accelerer(vitesseBalle);
+            }
 
-    std::cout << "Balle en dessous : "
-              << choisirDirection(500, 300) << '\n';
-    std::cout << "Balle tres proche : "
-          << choisirDirection(302, 300) << '\n';
-    std::cout << "Nouvelle position : "
-          << deplacerRaquette(500, 300, 4) << '\n';
-    std::cout << "Monter : "
-          << deplacerRaquette(100, 300, 4) << '\n';
+            
 
-    std::cout << "Rester immobile : "
-              << deplacerRaquette(302, 300, 4) << '\n';
-    std::cout << "Descendre : "
-          << deplacerRaquette(500, 300, 4) << '\n';
+            // Réinitialiser les positions
+            reinitialiserPositions(
+                balle,
+                raquetteDroite,
+                raquetteGauche
+            );
+        }
 
-    std::cout << "Monter : "
-              << deplacerRaquette(100, 300, 4) << '\n';
 
-    std::cout << "Limite haute : "
-              << deplacerRaquette(0, 42, 5) << '\n';
-
-    std::cout << "Limite basse : "
-              << deplacerRaquette(590, 558, 5) << '\n';
-
-    float balleY = 500;
-    float raquetteY = 300;
-    float vitesse = 4;
-
-    for (int i = 1; i <= 5; i++) {
-//act la pos de la rq
-        raquetteY = deplacerRaquette(balleY, raquetteY, vitesse);
-
-        std::cout << "Tour " << i
-            << " | Balle : " << balleY
-            << " | Raquette : " << raquetteY << '\n';
-
-        // Faire monter la balle pour le prochain tour
-        balleY -= 60;
+        // Afficher le terrain et les scores
+        affichageTerrain(
+            balle,
+            raquetteDroite,
+            raquetteGauche,
+            scoreC,
+            scoreH
+        );
     }
+
+
+    // Afficher l'écran de fin si un joueur a atteint 10 points
+    if (partieTerminee(scoreH, scoreC))
+    {
+        afficherFinPartie(scoreH, scoreC);
+    }
+
+    // Fermer les fenêtres OpenCV
+    cv::destroyAllWindows();
+
     return 0;
 }
