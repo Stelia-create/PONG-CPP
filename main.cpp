@@ -43,6 +43,9 @@ int main()
     // Affichage de l'écran de départ
     affichageDebutPartie();
 
+    //
+    bool enPause = false;
+
 
     // Boucle principale : le jeu continue jusqu'à 10 points
     while (!partieTerminee(scoreH, scoreC))
@@ -54,7 +57,15 @@ int main()
         if (touche == 27)
         {
             break;
-        }
+        } // appuyer sur P pour activer ou desactiver la pause 
+        if (touche == 'p' || touche == 'P') {
+        enPause = !enPause;
+     }
+     // is game is paused , display image pause and ignore les deplacements 
+        if (enPause) {
+        affichagePause();
+        continue;
+     }
 
         // Accepter les majuscules et les minuscules
         if (touche == 'Z' || touche == 65362 || touche == 2490368)

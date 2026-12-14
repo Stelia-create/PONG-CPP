@@ -56,10 +56,10 @@ cv::imshow("Pong", terrain);// affiche le window et le terrain
 void affichagePause(){
     cv::Mat pause(L,W,CV_8UC3,cv::Scalar(60,20,120));
      cv::putText(pause,"PAUSE",cv::Point(W/3,L/2),cv::FONT_HERSHEY_SIMPLEX,3,cv::Scalar(203,190,255),3,cv::LINE_AA);
-     cv::putText(pause,"Press SPACE to resume",cv::Point(W/4,3*L/4),cv::FONT_HERSHEY_SIMPLEX,1,cv::Scalar(203,190,255),2,cv::LINE_AA);
+     cv::putText(pause,"Press P to resume",cv::Point(W/4,3*L/4),cv::FONT_HERSHEY_SIMPLEX,1,cv::Scalar(203,190,255),2,cv::LINE_AA);
 
      cv::imshow("Pong",pause);
-     cv::waitKey();
+     
 }
 void afficherFinPartie(int scoreH,int scoreC){
     cv::Mat fin(L,W,CV_8UC3,cv::Scalar(203,190,255));
